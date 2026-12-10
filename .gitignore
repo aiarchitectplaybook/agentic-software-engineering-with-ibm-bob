@@ -1,0 +1,17 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node
+node_modules/
+dist/
+coverage/
+npm-debug.log*
+
+# OS and editor
+.DS_Store
+.vscode/
+.idea/
