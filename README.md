@@ -9,7 +9,7 @@ In this series we build AssetHub, a small app that tracks the IT assets a compan
 | Part | Newsletter | Folder | Tag |
 | --- | --- | --- | --- |
 | 1. From intent to spec | [Read](https://aiarchitectplaybook.com/p/from-intent-to-spec-starting-a-new) | [`part-01-intent-to-spec/`](part-01-intent-to-spec/) | `part-1` |
-| 2. From spec to plan to code | Coming soon | [`part-02-spec-to-plan-to-code/`](part-02-spec-to-plan-to-code/) | `part-2` |
+| 2. From spec to plan to code | [Read](https://aiarchitectplaybook.com/p/from-spec-to-plan-to-code-with-a) | [`part-02-spec-to-plan-to-code/`](part-02-spec-to-plan-to-code/) | `part-2` |
 
 Each tag marks the project as it stood at the end of that part.
 
