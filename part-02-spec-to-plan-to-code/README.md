@@ -5,8 +5,8 @@ Bob turns the spec into an HTML mockup, then into a plan with phases, risks and 
 - Article: coming soon
 - Video: coming soon
 
-## Files (coming soon)
+## Files
 
-- `mockups/dashboard.html`: the one-file mockup of the dashboard
-- `plan.md`: the order of work, risks, proof and phases
-- `prompts.md`: the prompts we used in this part
+- [`dashboard.html`](dashboard.html): the one-file mockup of the dashboard
+- [`plan.md`](plan.md): the order of work, risks, proof and phases
+- [`prompts.md`](prompts.md): the prompts we used in this part
