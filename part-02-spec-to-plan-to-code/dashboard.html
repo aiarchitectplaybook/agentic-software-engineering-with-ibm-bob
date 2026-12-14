@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AssetHub — Dashboard mockup</title>
+<style>
+  :root {
+    --bg: #f4f4f4; --surface: #ffffff; --border: #e0e0e0; --text: #161616; --muted: #525252;
+    --accent: #0f62fe; --green: #198038; --green-bg: #defbe6; --blue-bg: #d0e2ff; --blue: #0043ce;
+    --amber: #8e6a00; --amber-bg: #fcf4d6; --grey: #393939; --grey-bg: #e0e0e0; --red: #a2191f; --red-bg: #fff1f1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "IBM Plex Sans", -apple-system, "Segoe UI", system-ui, sans-serif; }
+  header { background: #161616; color: #fff; padding: 0 24px; height: 48px; display: flex; align-items: center; justify-content: space-between; }
+  header strong { font-weight: 600; }
+  header span { color: #c6c6c6; font-size: 12px; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 24px; font-weight: 400; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 16px; font-weight: 600; margin: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); padding: 16px; }
+  .kpi .n { font-size: 32px; font-weight: 300; line-height: 1.2; }
+  .kpi .l { color: var(--muted); font-size: 12px; }
+  .kpi.available { border-top-color: var(--green); } .kpi.assigned { border-top-color: var(--blue); }
+  .kpi.maint { border-top-color: #f1c21b; } .kpi.retired { border-top-color: #8d8d8d; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  .col { display: flex; flex-direction: column; gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); }
+  .panel-h { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: baseline; }
+  .panel-h small { color: var(--muted); font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); background: #f4f4f4; padding: 8px 16px; }
+  td { padding: 10px 16px; border-top: 1px solid var(--border); vertical-align: middle; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 13px; }
+  .muted { color: var(--muted); }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+  .AVAILABLE { background: var(--green-bg); color: var(--green); }
+  .ASSIGNED { background: var(--blue-bg); color: var(--blue); }
+  .IN_MAINTENANCE { background: var(--amber-bg); color: var(--amber); }
+  .RETIRED { background: var(--grey-bg); color: var(--grey); }
+  .btn { display: inline-block; font: inherit; padding: 6px 14px; border: 1px solid var(--accent); color: var(--accent); background: transparent; }
+  .btn.primary { background: var(--accent); color: #fff; padding: 10px 16px; width: 100%; text-align: left; }
+  form { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .field { width: 100%; padding: 10px 12px; background: #f4f4f4; border: 0; border-bottom: 1px solid #8d8d8d; font: inherit; color: var(--text); }
+  .err { background: var(--red-bg); border-left: 3px solid var(--red); color: var(--red); padding: 8px 12px; font-size: 12px; }
+  .hint { font-size: 12px; color: var(--muted); }
+  .note { margin-top: 24px; padding: 12px 16px; background: var(--surface); border: 1px dashed #8d8d8d; color: var(--muted); font-size: 12px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <strong>AssetHub</strong>
+  <span>IT Asset Manager</span>
+</header>
+
+<main>
+  <h1>Dashboard</h1>
+  <p class="sub">Hardware assets, employees and assignments at a glance. Every list is newest first.</p>
+
+  <!-- Counts come from GET /assets, GET /employees and GET /assignments -->
+  <section class="kpis" aria-label="Summary">
+    <div class="kpi"><div class="n">20</div><div class="l">Total assets</div></div>
+    <div class="kpi available"><div class="n">9</div><div class="l">Available</div></div>
+    <div class="kpi assigned"><div class="n">7</div><div class="l">Assigned</div></div>
+    <div class="kpi maint"><div class="n">2</div><div class="l">In maintenance</div></div>
+    <div class="kpi retired"><div class="n">2</div><div class="l">Retired</div></div>
+    <div class="kpi"><div class="n">10</div><div class="l">Employees</div></div>
+  </section>
+
+  <div class="grid">
+    <div class="col">
+      <!-- GET /assignments -->
+      <section class="panel">
+        <div class="panel-h"><h2>Assignments</h2><small>Latest 5 of 12 · active and returned</small></div>
+        <table>
+          <thead><tr><th>ID</th><th>Asset</th><th>Employee</th><th>Assigned</th><th>Returned</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="mono">12</td><td class="mono">LAP-2024-012</td><td>Priya Nair</td><td>2026-12-01</td><td class="muted">Active</td><td><span class="btn">Reclaim</span></td></tr>
+            <tr><td class="mono">11</td><td class="mono">MON-2024-005</td><td>Tom Becker</td><td>2026-11-28</td><td class="muted">Active</td><td><span class="btn">Reclaim</span></td></tr>
+            <tr><td class="mono">10</td><td class="mono">LAP-2024-009</td><td>Amara Okafor</td><td>2026-11-20</td><td>2026-12-02</td><td></td></tr>
+            <tr><td class="mono">9</td><td class="mono">MOB-2024-002</td><td>Lena Fischer</td><td>2026-11-14</td><td>2026-11-30</td><td></td></tr>
+            <tr><td class="mono">8</td><td class="mono">LAP-2024-007</td><td>Marco Rossi</td><td>2026-11-02</td><td class="muted">Active</td><td><span class="btn">Reclaim</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- GET /assets -->
+      <section class="panel">
+        <div class="panel-h"><h2>Assets</h2><small>Latest 5 of 20</small></div>
+        <table>
+          <thead><tr><th>ID</th><th>Asset tag</th><th>Category</th><th>Status</th><th>Created</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">20</td><td class="mono">MON-2024-006</td><td>Monitor</td><td><span class="tag AVAILABLE">AVAILABLE</span></td><td>2026-12-03</td></tr>
+            <tr><td class="mono">19</td><td class="mono">LAP-2024-012</td><td>Laptop</td><td><span class="tag ASSIGNED">ASSIGNED</span></td><td>2026-12-03</td></tr>
+            <tr><td class="mono">18</td><td class="mono">MOB-2024-004</td><td>Mobile device</td><td><span class="tag IN_MAINTENANCE">IN_MAINTENANCE</span></td><td>2026-12-02</td></tr>
+            <tr><td class="mono">17</td><td class="mono">LAP-2024-011</td><td>Laptop</td><td><span class="tag AVAILABLE">AVAILABLE</span></td><td>2026-12-02</td></tr>
+            <tr><td class="mono">16</td><td class="mono">MON-2024-005</td><td>Monitor</td><td><span class="tag ASSIGNED">ASSIGNED</span></td><td>2026-12-01</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="col">
+      <!-- POST /assignments -->
+      <section class="panel">
+        <div class="panel-h"><h2>Assign an asset</h2></div>
+        <form>
+          <div>
+            <label>Asset (available only)</label>
+            <div class="field">LAP-2024-011 · Laptop</div>
+          </div>
+          <div>
+            <label>Employee</label>
+            <div class="field">Lena Fischer · Engineering</div>
+          </div>
+          <span class="btn primary">Assign asset</span>
+          <div class="err" role="alert">Asset is not available. (400 — shown when the asset is not AVAILABLE)</div>
+          <div class="hint">Asset or employee not found shows a 404 message. Failures change no data.</div>
+        </form>
+      </section>
+
+      <!-- GET /employees -->
+      <section class="panel">
+        <div class="panel-h"><h2>Employees</h2><small>Latest 5 of 10</small></div>
+        <table>
+          <thead><tr><th>Name</th><th>Department</th></tr></thead>
+          <tbody>
+            <tr><td>Priya Nair<br><span class="muted mono">priya.nair@example.com</span></td><td>Engineering</td></tr>
+            <tr><td>Tom Becker<br><span class="muted mono">tom.becker@example.com</span></td><td>Finance</td></tr>
+            <tr><td>Lena Fischer<br><span class="muted mono">lena.fischer@example.com</span></td><td>Engineering</td></tr>
+            <tr><td>Amara Okafor<br><span class="muted mono">amara.okafor@example.com</span></td><td>Sales</td></tr>
+            <tr><td>Marco Rossi<br><span class="muted mono">marco.rossi@example.com</span></td><td>Operations</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <p class="note">Design mockup only, with static sample data. The MVP spec (docs/spec.md, section 2) lists any user interface as out of scope, so this file is not part of the build. Data fields and statuses follow spec sections 4 and 5.</p>
+</main>
+</body>
+</html>
