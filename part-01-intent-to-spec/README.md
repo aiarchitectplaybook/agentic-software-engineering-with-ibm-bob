@@ -5,9 +5,9 @@ We start with an empty project and one file, intent.md. Bob creates AGENTS.md fr
 - Article: [From intent to spec: starting a new project with a coding agent](https://aiarchitectplaybook.com/p/from-intent-to-spec-starting-a-new)
 - Video: [Watch on YouTube](https://youtu.be/cBVHLI2yFqQ)
 
-## Files (coming soon)
+## Files
 
-- `intent.md`: the problem, the personas and the user stories
-- `AGENTS.md`: the onboarding file Bob reads with every prompt
-- `spec.md`: the design Bob generated from the intent
-- `prompts.md`: the prompts we used in this part
+- [`intent.md`](intent.md): the problem, the personas and the user stories
+- [`AGENTS.md`](AGENTS.md): the onboarding file Bob reads with every prompt
+- [`spec.md`](spec.md): the design Bob generated from the intent
+- [`prompts.md`](prompts.md): the prompts we used in this part
