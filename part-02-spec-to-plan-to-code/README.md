@@ -2,8 +2,8 @@
 
 Bob turns the spec into an HTML mockup, then into a plan with phases, risks and proof. Then it starts the build, one phase at a time.
 
-- Article: coming soon
-- Video: coming soon
+- Article: [From spec to plan to code with a coding agent](https://aiarchitectplaybook.com/p/from-spec-to-plan-to-code-with-a)
+- Video: [Watch on YouTube](https://youtu.be/4TO5Honw9gI)
 
 ## Files
 
